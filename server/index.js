@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import mongoose from 'mongoose'
 import authRoutes from './routes/auth.js'
+import mangaRoutes from './routes/mangas.js'
 
 const app = express()
 const port = Number(process.env.PORT || 3000)
@@ -12,6 +13,7 @@ app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', creden
 app.use(express.json())
 app.use(cookieParser())
 app.use('/api/auth', authRoutes)
+app.use('/api/mangas', mangaRoutes)
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }))
 

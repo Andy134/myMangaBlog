@@ -367,3 +367,70 @@ npm run dev
 - Đã bảo vệ route `/dashboard` bằng `/api/auth/me`.
 - Đã có nút đăng xuất.
 - Chưa chạy được API cho đến khi điền URI Atlas thật và cấu hình Network Access.
+
+## 11. Trang Quản lý truyện
+
+Đã triển khai màn hình quản lý đầu truyện và API CRUD cơ bản.
+
+### Giao diện
+
+- Route: `/mangas`.
+- Thống kê tổng truyện, truyện hoạt động, trạng thái crawl và trang hiện tại.
+- Tìm kiếm theo tên truyện, tên gốc hoặc slug.
+- Lọc theo tình trạng truyện và trạng thái crawl.
+- Phân trang danh sách truyện.
+- Modal thêm/sửa truyện.
+- Menu thao tác chỉnh sửa, crawl lại và xóa truyện.
+- Empty state, loading state và error state.
+- Responsive cho desktop, tablet và mobile.
+
+### Model Manga
+
+File: `server/models/Manga.js`
+
+Các trường chính:
+
+- `title`, `alternativeTitle`, `slug`, `description`, `cover`, `author`.
+- `genres`, `status`, `source`, `sourceUrl`.
+- `crawlStatus`, `latestChapter`, `isActive`, `viewCount`, `lastCrawledAt`.
+- Timestamps `createdAt`, `updatedAt`.
+
+### API Manga
+
+File: `server/routes/mangas.js`
+
+- `GET /api/mangas`: tìm kiếm, lọc và phân trang.
+- `POST /api/mangas`: tạo truyện.
+- `GET /api/mangas/:id`: xem chi tiết truyện.
+- `PUT /api/mangas/:id`: cập nhật truyện.
+- `DELETE /api/mangas/:id`: xóa truyện.
+- `POST /api/mangas/:id/crawl`: đánh dấu/gửi yêu cầu crawl lại.
+
+Tất cả API manga yêu cầu đăng nhập. Nhóm `super_admin`, `admin` và `editor` được phép thay đổi dữ liệu; `viewer` chỉ được truy cập ở chế độ đọc.
+
+### File đã thêm/sửa
+
+- `src/views/MangaManagement.vue`: giao diện và tương tác quản lý truyện.
+- `src/router/index.ts`: đăng ký route `/mangas`.
+- `src/App.vue`: điều hướng sidebar đến `/dashboard` và `/mangas`.
+- `src/style.css`: CSS thống kê, bảng, modal, filter và responsive.
+- `server/models/Manga.js`: schema truyện MongoDB.
+- `server/routes/mangas.js`: API CRUD và crawl truyện.
+- `server/index.js`: đăng ký `/api/mangas`.
+
+### Tình trạng kiểm tra
+
+- `npm run build` đã chạy thành công.
+- TypeScript và template Vue đã được kiểm tra qua `vue-tsc`.
+- Vite production build đã chạy thành công.
+- Runtime API cần MongoDB Atlas và các biến môi trường `.env` hợp lệ.
+
+## 12. Việc tiếp theo
+
+1. Thêm trang chi tiết truyện và danh sách chương.
+2. Tách service API phía frontend thay vì gọi fetch trực tiếp trong view.
+3. Bổ sung dữ liệu crawl job và lịch sử crawl thực tế.
+4. Hoàn thiện CRUD nguồn truyện và chương truyện.
+5. Thêm xác nhận modal thay cho `confirm()`/`window.confirm`.
+6. Bổ sung toast notification và retry khi API lỗi.
+7. Viết test cho API và luồng tạo/sửa/xóa truyện.

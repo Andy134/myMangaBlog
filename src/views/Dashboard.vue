@@ -1,5 +1,23 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
 import { Plus, ArrowUpRight, RefreshCw, CalendarClock, BookOpen, Eye, Users, TrendingUp, MoreHorizontal, ChevronRight } from 'lucide-vue-next'
+
+interface AuthUser { name: string }
+
+const currentUser = ref<AuthUser | null>(null)
+const greetingName = computed(() => {
+  const name = currentUser.value?.name?.trim()
+  return name ? name.split(/\s+/)[0] : 'bạn'
+})
+
+async function loadCurrentUser() {
+  const response = await fetch('/api/auth/me', { credentials: 'include' }).catch(() => null)
+  if (!response?.ok) return
+  const data = await response.json()
+  currentUser.value = data.user
+}
+
+onMounted(loadCurrentUser)
 
 const stats = [
   { label: 'Tổng đầu truyện', value: '128', delta: '+8 truyện tháng này', icon: BookOpen, tone: 'coral' },
@@ -25,7 +43,7 @@ const jobs = [
 <template>
   <div class="page">
     <section class="page-heading">
-      <div><p class="eyebrow">TỔNG QUAN</p><h1>Xin chào, Andy <span>👋</span></h1></div>
+      <div><p class="eyebrow">TỔNG QUAN</p><h1>Xin chào, {{ greetingName }} <span>👋</span></h1></div>
       <div class="heading-actions">
         <button class="btn secondary"><RefreshCw :size="16" />Crawl thủ công</button>
         <button class="btn primary"><Plus :size="17" />Thêm truyện</button>

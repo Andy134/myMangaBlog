@@ -51,7 +51,7 @@ async function submit() {
 
         <label>
           <span>Email</span>
-          <div class="field"><Mail :size="17" /><input v-model="email" type="email" autocomplete="username" placeholder="admin@mangaflow.local" required /></div>
+          <div class="field"><Mail :size="17" /><input v-model="email" type="email" autocomplete="username" placeholder="abc@xyz.com" required /></div>
         </label>
 
         <label>
