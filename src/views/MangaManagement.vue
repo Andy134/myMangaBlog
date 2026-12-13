@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { Plus, Search, RefreshCw, SlidersHorizontal, MoreHorizontal, ChevronLeft, ChevronRight, Pencil, Trash2, RotateCw, X } from 'lucide-vue-next'
+import { Plus, Search, RefreshCw, SlidersHorizontal, MoreHorizontal, ChevronLeft, ChevronRight, Pencil, Trash2, RotateCw, X, BookOpen } from 'lucide-vue-next'
+import { useRouter } from 'vue-router'
 
 interface Manga {
   _id: string
@@ -20,6 +21,8 @@ interface Manga {
   viewCount?: number
   updatedAt?: string
 }
+
+const router = useRouter()
 
 const items = ref<Manga[]>([])
 const loading = ref(false)
@@ -60,6 +63,11 @@ async function load() {
 }
 
 const activeCount = computed(() => items.value.filter(manga => manga.isActive).length)
+
+function openChapters(manga: Manga) {
+  menuId.value = null
+  router.push(`/mangas/${manga._id}/chapters`)
+}
 
 function openCreate() {
   editingId.value = null
@@ -177,7 +185,7 @@ onMounted(load)
           <div class="source-cell"><strong>{{ manga.source || 'Chưa cấu hình' }}</strong><small>{{ manga.crawlStatus }}</small></div>
           <div><span class="crawl-state" :class="manga.crawlStatus === 'Hoạt động' ? 'green' : manga.crawlStatus === 'Lỗi' ? 'red' : 'amber'"><i></i>{{ manga.crawlStatus }}</span></div>
           <small class="updated-cell">{{ formatDate(manga.updatedAt) }}</small>
-          <div class="row-actions"><button class="more" @click="menuId = menuId === manga._id ? null : manga._id"><MoreHorizontal :size="18" /></button><div v-if="menuId === manga._id" class="action-menu"><button @click="openEdit(manga)"><Pencil :size="14" />Chỉnh sửa</button><button @click="crawl(manga)"><RotateCw :size="14" />Crawl lại</button><button class="danger" @click="removeManga(manga)"><Trash2 :size="14" />Xóa truyện</button></div></div>
+          <div class="row-actions"><button class="more" @click="menuId = menuId === manga._id ? null : manga._id"><MoreHorizontal :size="18" /></button><div v-if="menuId === manga._id" class="action-menu"><button @click="openEdit(manga)"><Pencil :size="14" />Chỉnh sửa</button><button @click="openChapters(manga)"><BookOpen :size="14" />Quản lý chapter</button><button @click="crawl(manga)"><RotateCw :size="14" />Crawl lại</button><button class="danger" @click="removeManga(manga)"><Trash2 :size="14" />Xóa truyện</button></div></div>
         </div>
       </div>
 

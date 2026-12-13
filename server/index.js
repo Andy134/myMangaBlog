@@ -5,6 +5,7 @@ import cors from 'cors'
 import mongoose from 'mongoose'
 import authRoutes from './routes/auth.js'
 import mangaRoutes from './routes/mangas.js'
+import chapterRoutes from './routes/chapters.js'
 
 const app = express()
 const port = Number(process.env.PORT || 3000)
@@ -14,6 +15,7 @@ app.use(express.json())
 app.use(cookieParser())
 app.use('/api/auth', authRoutes)
 app.use('/api/mangas', mangaRoutes)
+app.use('/api/mangas/:mangaId/chapters', chapterRoutes)
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }))
 
